@@ -241,7 +241,8 @@
                     <select id="categoryFilter" class="px-6 py-3 rounded-full border-2 border-gray-300 focus:border-accent-orange focus:outline-none">
                         <option value="">すべてのカテゴリ</option>
                         <option value="business">法人・新規事業・IT</option>
-                        <option value="permits">薬局・医療</option>
+                        <option value="permits">営業許認可</option>
+                        <option value="pharmacy">薬局・医療</option>
                         <option value="restaurant">飲食店・店舗</option>
                         <option value="inheritance">相続・遺言</option>
                         <option value="visa">外国人・在留資格</option>
@@ -431,7 +432,7 @@
                 </a>
 
                 <!-- 記事 5 -->
-                <a href="contents/restaurant-permits.html" class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition duration-300 cursor-pointer content-item block" data-category="permits">
+                <a href="contents/restaurant-permits.html" class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition duration-300 cursor-pointer content-item block" data-category="restaurant">
                     <img src="images/ogasuta458A7885_TP_V4.jpg" alt="飲食店開業" class="h-48 w-full object-cover">
                     <div class="p-6">
                         <span class="inline-block px-3 py-1 text-xs font-bold text-white bg-indigo-500 rounded-full mb-3">営業許認可</span>
@@ -515,7 +516,7 @@
                 </a>
 
                 <!-- 記事 11 -->
-                <a href="contents/pharmacy-permit.html" class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition duration-300 cursor-pointer content-item block" data-category="permits">
+                <a href="contents/pharmacy-permit.html" class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition duration-300 cursor-pointer content-item block" data-category="pharmacy">
                     <img src="images/farmacy.jpg" alt="薬局開業" class="h-48 w-full object-cover">
                     <div class="p-6">
                         <span class="inline-block px-3 py-1 text-xs font-bold text-white bg-indigo-500 rounded-full mb-3">営業許認可</span>
@@ -544,7 +545,7 @@
 
 
                 <!-- 新規記事 3 -->
-                <a href="contents/store-sales-business-permit.html" class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition duration-300 cursor-pointer content-item block" data-category="permits">
+                <a href="contents/store-sales-business-permit.html" class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition duration-300 cursor-pointer content-item block" data-category="pharmacy">
                     <div class="h-48 bg-gradient-to-br from-violet-400 to-fuchsia-600"></div>
                     <div class="p-6">
                         <span class="inline-block px-3 py-1 text-xs font-bold text-white bg-violet-500 rounded-full mb-3">薬局・医療</span>
@@ -676,10 +677,10 @@
                 const matchesCategory = selectedCategory === '' || category === selectedCategory;
 
                 if (matchesSearch && matchesCategory) {
-                    item.style.display = 'block';
+                    item.hidden = false;
                     visibleCount++;
                 } else {
-                    item.style.display = 'none';
+                    item.hidden = true;
                 }
             });
 
