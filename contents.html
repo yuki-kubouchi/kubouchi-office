@@ -679,9 +679,11 @@
 
                 if (matchesSearch && matchesCategory) {
                     item.hidden = false;
+                    item.style.display = 'block';
                     visibleCount++;
                 } else {
                     item.hidden = true;
+                    item.style.display = 'none';
                 }
             });
 
