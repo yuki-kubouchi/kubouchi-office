@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+  <meta name="application-name" content="くぼうち行政書士事務所">
+    <script src="/https-redirect.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0b2642">
@@ -105,6 +107,68 @@
                 font-size: 0.92rem;
             }
         }
+
+        .content-card {
+            height: auto;
+            min-height: 0;
+            border: 1px solid #e2e8f0;
+            border-radius: 1rem;
+            background: #ffffff;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.055);
+            display: flex !important;
+            flex-direction: column;
+            overflow: hidden;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .content-card:hover {
+            transform: translateY(-3px);
+            border-color: #fdba74;
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.10);
+        }
+        .content-card-body {
+            display: flex;
+            flex-direction: column;
+            padding: 20px 22px 18px;
+        }
+        .content-card-body h3 {
+            min-height: 0;
+            line-height: 1.42;
+        }
+        .content-card-summary {
+            line-height: 1.65;
+            min-height: 0;
+        }
+        .content-card-footer {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid #edf2f7;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .content-card-arrow {
+            display: inline-flex;
+            width: 34px;
+            height: 34px;
+            align-items: center;
+            justify-content: center;
+            border-radius: 9999px;
+            background: #fff7ed;
+            color: #ea580c;
+            font-size: 1.1rem;
+            font-weight: 900;
+            transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+        }
+        .content-card:hover .content-card-arrow {
+            background: #f97316;
+            color: #ffffff;
+            transform: translateX(3px);
+        }
+        @media (max-width: 767px) {
+            .content-card {
+                min-height: 0;
+            }
+        }
     </style>
     </head>
 <body>
@@ -112,10 +176,10 @@
     <!-- ヘッダー -->
         <header class="main-navy sticky top-0 z-50 shadow-lg">
         <div class="container mx-auto px-4 py-4 flex justify-between items-center">
-            <h1 class="text-xl md:text-2xl font-extrabold tracking-wider text-white flex items-center">
+            <div class="text-xl md:text-2xl font-extrabold tracking-wider text-white flex items-center">
                 <img src="images/zbr4ilz7_400x400.jpg" alt="くぼうち行政書士事務所のロゴ" class="w-10 h-10 mr-3 object-contain rounded-full">
                 <a href="index.html" class="hover:text-accent-orange transition duration-300">くぼうち行政書士事務所</a>
-            </h1>
+            </div>
 
             <nav class="hidden md:flex items-center space-x-8 text-sm font-semibold">
                 <a href="index.html" class="hover:text-accent-orange transition duration-300">ホーム</a>
@@ -188,7 +252,128 @@
 
             <!-- ブログ記事一覧 -->
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-                
+
+                <!-- 建設分野育成就労 -->
+                <a href="contents/construction-ikusei-shuro.html" class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition duration-300 cursor-pointer content-item block" data-category="visa">
+                    <img src="images/visa-law-change.svg" alt="建設分野の育成就労制度" class="h-48 w-full object-cover">
+                    <div class="p-6">
+                        <span class="inline-block px-3 py-1 text-xs font-bold text-white bg-orange-500 rounded-full mb-3">建設業・育成就労</span>
+                        <h3 class="text-xl font-bold text-main-navy mb-3">建設分野の育成就労｜2027年4月施行・受入れ企業ガイド</h3>
+                        <p class="text-gray-600 text-sm mb-4">施行日前申請、建設業許可、CCUS、協議会、人数枠、試験、育成計画を詳しく解説。</p>
+                        <div class="flex justify-between items-center text-xs text-gray-500"><span>2026年11月28日</span><span>読む時間: 15分</span></div>
+                    </div>
+                </a>
+
+                <!-- ITエンジニア -->
+                <a href="contents/it-engineer-visa.html" class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition duration-300 cursor-pointer content-item block" data-category="visa">
+                    <img src="images/visa-law-change.svg" alt="ITエンジニアの在留資格" class="h-48 w-full object-cover">
+                    <div class="p-6"><span class="inline-block px-3 py-1 text-xs font-bold text-white bg-green-500 rounded-full mb-3">IT・エンジニア</span><h3 class="text-xl font-bold text-main-navy mb-3">ITエンジニアの技術・人文知識・国際業務ビザ</h3><p class="text-gray-600 text-sm mb-4">就職、転職、業務変更、派遣エンジニアの確認事項を整理。</p><div class="flex justify-between items-center text-xs text-gray-500"><span>2026年11月28日</span><span>読む時間: 8分</span></div></div>
+                </a>
+                <!-- 通訳翻訳 -->
+                <a href="contents/translator-interpreter-visa.html" class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition duration-300 cursor-pointer content-item block" data-category="visa">
+                    <img src="images/visa-law-change.svg" alt="通訳・翻訳の在留資格" class="h-48 w-full object-cover">
+                    <div class="p-6"><span class="inline-block px-3 py-1 text-xs font-bold text-white bg-green-500 rounded-full mb-3">通訳・翻訳</span><h3 class="text-xl font-bold text-main-navy mb-3">通訳・翻訳の在留資格と語学能力資料</h3><p class="text-gray-600 text-sm mb-4">業務内容、学歴・実務経験、雇用形態、申請区分を解説。</p><div class="flex justify-between items-center text-xs text-gray-500"><span>2026年11月28日</span><span>読む時間: 8分</span></div></div>
+                </a>
+                <!-- マーケティング -->
+                <a href="contents/marketing-visa.html" class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition duration-300 cursor-pointer content-item block" data-category="visa">
+                    <img src="images/visa-law-change.svg" alt="マーケティング・営業・企画の在留資格" class="h-48 w-full object-cover">
+                    <div class="p-6"><span class="inline-block px-3 py-1 text-xs font-bold text-white bg-green-500 rounded-full mb-3">マーケティング・企画</span><h3 class="text-xl font-bold text-main-navy mb-3">マーケティング・営業・企画の在留資格</h3><p class="text-gray-600 text-sm mb-4">専門業務か単純営業か、業務割合と語学能力資料を確認。</p><div class="flex justify-between items-center text-xs text-gray-500"><span>2026年11月28日</span><span>読む時間: 8分</span></div></div>
+                </a>
+                <!-- デザイナー -->
+                <a href="contents/designer-visa.html" class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition duration-300 cursor-pointer content-item block" data-category="visa">
+                    <img src="images/visa-law-change.svg" alt="デザイナーの在留資格" class="h-48 w-full object-cover">
+                    <div class="p-6"><span class="inline-block px-3 py-1 text-xs font-bold text-white bg-green-500 rounded-full mb-3">デザイン・クリエイティブ</span><h3 class="text-xl font-bold text-main-navy mb-3">デザイナーの在留資格｜技人国・芸術との違い</h3><p class="text-gray-600 text-sm mb-4">デザイン業務、作品実績、雇用形態、申請区分を整理。</p><div class="flex justify-between items-center text-xs text-gray-500"><span>2026年11月28日</span><span>読む時間: 8分</span></div></div>
+                </a>
+
+                <!-- 技術・人文知識・国際業務 -->
+                <a href="contents/engineer-humanities-international.html" class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition duration-300 cursor-pointer content-item block" data-category="visa">
+                    <img src="images/visa-law-change.svg" alt="技術・人文知識・国際業務" class="h-48 w-full object-cover">
+                    <div class="p-6">
+                        <span class="inline-block px-3 py-1 text-xs font-bold text-white bg-green-500 rounded-full mb-3">就労ビザ</span>
+                        <h3 class="text-xl font-bold text-main-navy mb-3">技術・人文知識・国際業務｜変更・更新・必要資料</h3>
+                        <p class="text-gray-600 text-sm mb-4">就職、転職、留学からの変更、業務変更、在留期間更新の確認事項を整理。</p>
+                        <div class="flex justify-between items-center text-xs text-gray-500"><span>2026年11月28日</span><span>読む時間: 10分</span></div>
+                    </div>
+                </a>
+
+                <!-- 特定技能 -->
+                <a href="contents/specified-skilled-worker.html" class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition duration-300 cursor-pointer content-item block" data-category="visa">
+                    <img src="images/visa-law-change.svg" alt="特定技能" class="h-48 w-full object-cover">
+                    <div class="p-6">
+                        <span class="inline-block px-3 py-1 text-xs font-bold text-white bg-green-500 rounded-full mb-3">特定技能</span>
+                        <h3 class="text-xl font-bold text-main-navy mb-3">特定技能の在留資格｜受入れ企業・本人・申請の流れ</h3>
+                        <p class="text-gray-600 text-sm mb-4">1号・2号、試験、登録支援機関、雇用契約、申請準備を確認。</p>
+                        <div class="flex justify-between items-center text-xs text-gray-500"><span>2026年11月28日</span><span>読む時間: 10分</span></div>
+                    </div>
+                </a>
+
+                <!-- 介護特定技能 -->
+                <a href="contents/care-worker-specific-skilled.html" class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition duration-300 cursor-pointer content-item block" data-category="visa">
+                    <img src="images/visa-law-change.svg" alt="介護分野の特定技能" class="h-48 w-full object-cover">
+                    <div class="p-6">
+                        <span class="inline-block px-3 py-1 text-xs font-bold text-white bg-green-500 rounded-full mb-3">介護・特定技能</span>
+                        <h3 class="text-xl font-bold text-main-navy mb-3">介護分野の特定技能｜受入れ事業所・試験・申請</h3>
+                        <p class="text-gray-600 text-sm mb-4">対象施設、介護試験、支援体制、訪問介護等の確認事項を解説。</p>
+                        <div class="flex justify-between items-center text-xs text-gray-500"><span>2026年11月28日</span><span>読む時間: 10分</span></div>
+                    </div>
+                </a>
+
+                <!-- 在留資格の種類一覧 -->
+                <a href="contents/residence-status-types-guide.html" class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition duration-300 cursor-pointer content-item block" data-category="visa">
+                    <img src="images/visa-law-change.svg" alt="在留資格の種類一覧" class="h-48 w-full object-cover">
+                    <div class="p-6">
+                        <span class="inline-block px-3 py-1 text-xs font-bold text-white bg-green-500 rounded-full mb-3">ビザ・在留資格</span>
+                        <h3 class="text-xl font-bold text-main-navy mb-3">在留資格の種類一覧｜確認方法と申請区分</h3>
+                        <p class="text-gray-600 text-sm mb-4">就労、就学、家族、永住等の在留資格と申請区分を一覧で整理。</p>
+                        <div class="flex justify-between items-center text-xs text-gray-500">
+                            <span>2026年11月28日</span>
+                            <span>読む時間: 12分</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- 記事 0 -->
+                <a href="contents/residence-status-renewal-change.html" class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition duration-300 cursor-pointer content-item block" data-category="visa">
+                    <img src="images/visa-law-change.svg" alt="在留資格の更新・変更" class="h-48 w-full object-cover">
+                    <div class="p-6">
+                        <span class="inline-block px-3 py-1 text-xs font-bold text-white bg-green-500 rounded-full mb-3">ビザ・在留資格</span>
+                        <h3 class="text-xl font-bold text-main-navy mb-3">在留資格の更新・変更｜必要書類・費用・申請の流れ</h3>
+                        <p class="text-gray-600 text-sm mb-4">更新と変更の違い、申請前の確認事項、必要書類、費用と申請取次の流れを解説。</p>
+                        <div class="flex justify-between items-center text-xs text-gray-500">
+                            <span>2026年11月28日</span>
+                            <span>読む時間: 8分</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- 永住許可 -->
+                <a href="contents/permanent-residence-application.html" class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition duration-300 cursor-pointer content-item block" data-category="visa">
+                    <img src="images/visa-law-change.svg" alt="永住許可申請" class="h-48 w-full object-cover">
+                    <div class="p-6">
+                        <span class="inline-block px-3 py-1 text-xs font-bold text-white bg-green-500 rounded-full mb-3">ビザ・在留資格</span>
+                        <h3 class="text-xl font-bold text-main-navy mb-3">永住許可申請｜必要書類・確認事項・申請の流れ</h3>
+                        <p class="text-gray-600 text-sm mb-4">在留歴、就労、納税、社会保険、家族関係の資料を申請前に整理する方法を解説。</p>
+                        <div class="flex justify-between items-center text-xs text-gray-500">
+                            <span>2026年11月28日</span>
+                            <span>読む時間: 8分</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- 在留資格認定証明書 -->
+                <a href="contents/certificate-of-eligibility-application.html" class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition duration-300 cursor-pointer content-item block" data-category="visa">
+                    <img src="images/visa-law-change.svg" alt="在留資格認定証明書交付申請" class="h-48 w-full object-cover">
+                    <div class="p-6">
+                        <span class="inline-block px-3 py-1 text-xs font-bold text-white bg-green-500 rounded-full mb-3">ビザ・在留資格</span>
+                        <h3 class="text-xl font-bold text-main-navy mb-3">在留資格認定証明書交付申請｜必要書類・申請の流れ</h3>
+                        <p class="text-gray-600 text-sm mb-4">本人と受入れ機関の資料、申請区分、交付後の次の手続きを確認。</p>
+                        <div class="flex justify-between items-center text-xs text-gray-500">
+                            <span>2026年11月28日</span>
+                            <span>読む時間: 7分</span>
+                        </div>
+                    </div>
+                </a>
+
                 <!-- 記事 1 -->
                 <a href="contents/kabushiki-godo.html" class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition duration-300 cursor-pointer content-item block" data-category="business">
                     <img src="images/AIai_2412s8018-SL_TP_V4.jpg" alt="株式会社と合同会社" class="h-48 w-full object-cover">
@@ -434,6 +619,44 @@
     </footer>
 
     <script>
+        // コンテンツカードの本文とメタ情報を揃える
+        document.querySelectorAll('.content-item').forEach((item) => {
+            item.classList.add('content-card');
+
+            const media = Array.from(item.children).find((child) =>
+                child.tagName === 'IMG' ||
+                (child.tagName === 'DIV' && child.classList.contains('h-48'))
+            );
+            if (media) media.remove();
+
+            const body = Array.from(item.children).find((child) =>
+                child.tagName === 'DIV' && child.classList.contains('p-6')
+            );
+
+            if (body) {
+                body.classList.add('content-card-body');
+
+                const summary = body.querySelector('p.text-gray-600');
+                if (summary) summary.classList.add('content-card-summary');
+
+                const footer = Array.from(body.children).find((child) =>
+                    child.tagName === 'DIV' &&
+                    child.classList.contains('flex') &&
+                    child.classList.contains('justify-between')
+                );
+                if (footer) {
+                    footer.classList.add('content-card-footer');
+                    if (!footer.querySelector('.content-card-arrow')) {
+                        const arrow = document.createElement('span');
+                        arrow.className = 'content-card-arrow';
+                        arrow.setAttribute('aria-hidden', 'true');
+                        arrow.textContent = '→';
+                        footer.appendChild(arrow);
+                    }
+                }
+            }
+        });
+
         // 検索とフィルター機能
         const searchInput = document.getElementById('searchInput');
         const categoryFilter = document.getElementById('categoryFilter');
