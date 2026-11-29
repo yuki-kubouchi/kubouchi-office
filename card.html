@@ -256,6 +256,7 @@
                 <a href="foreigner.html" class="hover:text-white">外国人・在留資格</a>
                 <a href="pharmacy.html" class="hover:text-white">薬局・医療</a>
                 <a href="restaurant.html" class="hover:text-white">飲食店・店舗開業</a>
+                <a href="antique-dealer-permit.html" class="hover:text-white">古物商許可</a>
                 <a href="business-it.html" class="hover:text-white">法人・IT・DX</a>
                 <a href="inheritance.html" class="hover:text-white">相続・遺言</a>
                 <a href="about.html" class="hover:text-white">事務所概要</a>
@@ -263,5 +264,15 @@
             <p class="border-t border-white/15 pt-5 text-xs text-slate-400">&copy; 2026 くぼうち行政書士事務所. All Rights Reserved.</p>
         </div>
     </footer>
+    <script>
+      document.querySelectorAll('a[href^="tel:"],a[href*="lin.ee"]').forEach(function(element) {
+        element.addEventListener('click', function() {
+          var action = element.matches('a[href^="tel:"]') ? 'phone_click' : 'line_click';
+          if (typeof gtag === 'function') {
+            gtag('event', action, { event_category: 'contact', event_label: 'card', page_path: location.pathname });
+          }
+        });
+      });
+    </script>
 </body>
 </html>

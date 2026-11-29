@@ -341,6 +341,13 @@ textarea::placeholder {
                         <p class="text-gray-700 leading-relaxed mb-5">法人設立・許認可から、Web・IT・業務改善まで、新規事業の立ち上げを支援します。</p>
                         <a href="business-it.html" class="inline-flex items-center text-accent-orange font-bold hover:text-orange-500 transition duration-300" aria-label="法人・新規事業の専門ページを見る">詳しく見る →</a>
                     </article>
+
+                    <article class="md:col-span-2 bg-[#fff7ed] border-2 border-orange-200 rounded-3xl p-8 hover:shadow-lg transition duration-300">
+                        <p class="text-xs font-bold text-accent-orange mb-3">05</p>
+                        <h4 class="text-2xl font-bold text-main-navy mb-4">古物商許可申請</h4>
+                        <p class="text-gray-700 leading-relaxed mb-5">リサイクルショップ、ブランド品買取、古着、中古品の店舗・ネット販売に必要な古物商許可をサポートします。</p>
+                        <a href="antique-dealer-permit.html" class="inline-flex items-center text-accent-orange font-bold hover:text-orange-500 transition duration-300" aria-label="古物商許可申請の専門ページを見る">古物商許可申請を見る →</a>
+                    </article>
                 </div>
             </div>
         </section>
@@ -638,6 +645,7 @@ textarea::placeholder {
                                     <label class="flex items-center"><input type="checkbox" name="category" value="飲食店・店舗開業" class="mr-2"> 飲食店・店舗開業</label>
                                     <label class="flex items-center"><input type="checkbox" name="category" value="法人・新規事業" class="mr-2"> 法人・新規事業</label>
                                     <label class="flex items-center"><input type="checkbox" name="category" value="相続・遺言" class="mr-2"> 相続・遺言</label>
+                                    <label class="flex items-center"><input type="checkbox" name="category" value="古物商許可" class="mr-2"> 古物商許可</label>
                                     <label class="flex items-center"><input type="checkbox" name="category" value="成年後見" class="mr-2"> 成年後見</label>
                                     <label class="flex items-center"><input type="checkbox" name="category" value="IT・DX" class="mr-2"> IT・DX</label>
                                     <label class="flex items-center"><input type="checkbox" name="category" value="その他" class="mr-2"> その他</label>
@@ -720,6 +728,22 @@ textarea::placeholder {
             }
 
         });
+        document.querySelectorAll('a[href^="tel:"],a[href*="lin.ee"]').forEach(function(element) {
+          element.addEventListener('click', function() {
+            var action = element.matches('a[href^="tel:"]') ? 'phone_click' : 'line_click';
+            if (typeof gtag === 'function') {
+              gtag('event', action, { event_category: 'contact', event_label: 'top', page_path: location.pathname });
+            }
+          });
+        });
+        var topForm = document.getElementById('contactForm');
+        if (topForm) {
+          topForm.addEventListener('submit', function() {
+            if (typeof gtag === 'function') {
+              gtag('event', 'form_submit', { event_category: 'contact', event_label: 'top', page_path: location.pathname });
+            }
+          });
+        }
     </script>
 </body>
 </html>

@@ -334,6 +334,9 @@
     <section class="py-10 bg-gray-50 border-b border-gray-200">
         <div class="container mx-auto px-6">
             <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4">
+                <a href="contents/will-types-comparison.html" class="bg-white border border-gray-200 rounded-xl p-5 hover:border-orange-300">
+                    公正証書遺言と自筆証書遺言の違い・費用・メリット
+                </a>
                 <a href="contents/family-trust-dementia.html" class="bg-white border border-gray-200 rounded-xl p-5 hover:border-orange-300">
                     認知症・判断能力の低下に備える家族信託
                 </a>
@@ -570,6 +573,14 @@
         });
       }
     });
+      document.querySelectorAll('a[href^="tel:"],a[href*="lin.ee"],form button[type="submit"]').forEach(function(element) {
+        element.addEventListener('click', function() {
+          var action = element.matches('a[href^="tel:"]') ? 'phone_click' : element.matches('a[href*="lin.ee"]') ? 'line_click' : 'form_submit';
+          if (typeof gtag === 'function') {
+            gtag('event', action, { event_category: 'contact', event_label: 'inheritance', page_path: location.pathname });
+          }
+        });
+      });
   </script>
 </body>
 </html>
