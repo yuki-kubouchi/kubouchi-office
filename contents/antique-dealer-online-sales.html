@@ -78,5 +78,6 @@
   <script>
     document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('a[href^="tel:"]').forEach(function(l){l.addEventListener('click',function(){if(typeof gtag==='function')gtag('event','phone_click',{event_category:'contact',event_label:'antique-dealer-online-sales',page_path:location.pathname})})});document.querySelectorAll('a[href*="lin.ee"]').forEach(function(l){l.addEventListener('click',function(){if(typeof gtag==='function')gtag('event','line_click',{event_category:'contact',event_label:'antique-dealer-online-sales',page_path:location.pathname})})});var f=document.querySelector('form');if(f)f.addEventListener('submit',function(){if(typeof gtag==='function')gtag('event','form_submit',{event_category:'contact',event_label:'antique-dealer-online-sales',page_path:location.pathname})})});
   </script>
+<script src="/contact-tracking.js"></script>
 </body>
 </html>

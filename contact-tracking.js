@@ -19,10 +19,11 @@
     var bar = document.createElement('nav');
     bar.className = 'mobile-action-bar';
     bar.setAttribute('aria-label', 'お問い合わせショートカット');
+    var consultHref = document.querySelector('#contact') ? '#contact' : '/index.html#contact';
     bar.innerHTML =
       '<a class="phone" href="tel:07084865686" aria-label="電話で相談する">電話する</a>' +
       '<a class="line" href="https://lin.ee/yWJLj8a" target="_blank" rel="noopener" aria-label="LINEで相談する">LINE相談</a>' +
-      '<a class="consult" href="#contact" aria-label="無料相談フォームへ移動">無料相談フォーム</a>';
+      '<a class="consult" href="' + consultHref + '" aria-label="無料相談フォームへ移動">無料相談フォーム</a>';
     document.body.appendChild(bar);
   }
 
@@ -68,6 +69,25 @@
       '<p class="font-bold text-main-navy mb-1">ご相談前にご案内します</p>' +
       '<p>初回相談は無料です。所要目安は30分程度。ご予約後に必要資料をご案内し、対応可能な手続きと進め方を整理します。平日9:00〜18:00に受付ます。通常は営業日以内を目安に返信します。</p>';
     form.insertBefore(notice, form.firstChild);
+  }
+
+  function addPreferredContactField(form) {
+    if (!form.action || form.method.toLowerCase() !== 'post') return;
+    if (form.querySelector('select[name="preferred_contact"],input[name="preferred_contact"]')) return;
+    var submitButton = form.querySelector('button[type="submit"],input[type="submit"]');
+    if (!submitButton) return;
+
+    var wrapper = document.createElement('div');
+    wrapper.className = 'preferred-contact-field';
+    wrapper.innerHTML =
+      '<label class="block text-sm font-bold text-main-navy mb-2" for="preferredContact">希望する連絡方法（任意）</label>' +
+      '<select id="preferredContact" name="preferred_contact" class="w-full border border-gray-300 rounded-xl px-4 py-3">' +
+      '<option value="">選択してください</option>' +
+      '<option value="メール">メール</option>' +
+      '<option value="電話">電話</option>' +
+      '<option value="LINE">LINE</option>' +
+      '</select>';
+    submitButton.parentNode.insertBefore(wrapper, submitButton);
   }
 
   document.addEventListener('DOMContentLoaded', function () {
@@ -127,6 +147,7 @@
 
     document.querySelectorAll('form').forEach(function (form) {
       addConsultationNotice(form);
+      addPreferredContactField(form);
       addHiddenField(form, 'source_page', location.pathname);
       addHiddenField(form, 'landing_page', location.href);
       addHiddenField(form, '_subject', 'kubouchi-office.com｜' + label + 'のお問い合わせ');
@@ -139,8 +160,15 @@
         if (submittedAt) submittedAt.value = new Date().toISOString();
         var submitButton = form.querySelector('button[type="submit"],input[type="submit"]');
         if (submitButton) {
+          var submitLabel = submitButton.textContent;
           submitButton.disabled = true;
           if (submitButton.tagName === 'BUTTON') submitButton.textContent = '送信中です…';
+          setTimeout(function () {
+            submitButton.disabled = false;
+            if (submitButton.tagName === 'BUTTON' && submitButton.textContent === '送信中です…') {
+              submitButton.textContent = submitLabel;
+            }
+          }, 12000);
         }
         trackContact('form_submit', label);
       });
