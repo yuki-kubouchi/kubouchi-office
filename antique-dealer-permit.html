@@ -8,17 +8,50 @@
   <meta name="theme-color" content="#0b2642">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-X4G3GND7DN"></script>
   <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var diagnosisButton = document.getElementById('diagnosisButton');
+      if (diagnosisButton) {
+        diagnosisButton.addEventListener('click', function () {
+          var channel = document.getElementById('diagnosisChannel').value;
+          var category = document.getElementById('diagnosisCategory').value;
+          var office = document.getElementById('diagnosisOffice').value;
+          var result = document.getElementById('diagnosisResult');
+          if (!channel || !category || !office) {
+            result.classList.remove('hidden');
+            result.innerHTML = '<p class="font-bold text-main-navy">販売方法、古物区分、営業所を選択してください。</p>';
+            return;
+          }
+          var checks = ['古物商許可申請の要件確認'];
+          if (channel.indexOf('ネット') >= 0 || channel === '店舗とネット販売') checks.push('使用URLの届出・使用権限資料の確認');
+          if (office.indexOf('自宅') >= 0 || office.indexOf('賃貸') >= 0) checks.push('営業所の契約・規約・使用承諾資料の確認');
+          if (category === '複数区分') checks.push('扱う古物の区分と申請区分の整理');
+          checks.push('申請者・管理者・略歴・身分証明資料の確認');
+          var summary = checks.map(function (item) { return '<li>' + item + '</li>'; }).join('');
+          try {
+            sessionStorage.setItem('diagnosis_summary', '古物商簡易診断: ' + channel + ' / ' + category + ' / ' + office + ' / ' + checks.join('、'));
+          } catch (error) {}
+          result.classList.remove('hidden');
+          result.innerHTML =
+            '<p class="font-bold text-main-navy mb-2">まず確認する項目</p>' +
+            '<ul class="list-disc pl-5 text-gray-700 space-y-1">' + summary + '</ul>' +
+            '<p class="text-sm text-gray-600 mt-4">許可区分、欠格事由、営業所、申請先は個別資料と最新の警察署案内で確定します。</p>' +
+            '<a href="#contact" class="inline-block mt-5 accent-orange text-white font-bold py-3 px-6 rounded-full">診断内容を相談する</a>';
+          if (typeof gtag === 'function') gtag('event', 'antique_diagnosis_complete', { event_category: 'lead', event_label: 'antique-dealer-permit', page_path: location.pathname });
+        });
+      }
+    });
+
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-X4G3GND7DN');
   </script>
-  <title>古物商許可申請代行｜ネット販売・中古品販売｜くぼうち行政書士事務所</title>
-  <meta name="description" content="古物商許可申請を行政書士がサポート。メルカリ・ヤフオク・ECサイト・リサイクルショップの許可申請、必要書類、営業所・URL届出、申請代行、料金の目安をわかりやすくご案内します。">
+  <title>古物商許可申請代行｜メルカリ・ネット販売・自宅営業所｜くぼうち行政書士事務所</title>
+  <meta name="description" content="古物商許可申請を行政書士がサポート。メルカリ・ヤフオク・EC・リサイクルショップ、営業所・URL届出、管理者、必要書類、申請費用の確認を自宅営業所の可否と一緒に整理します。">
   <link rel="canonical" href="https://kubouchi-office.com/antique-dealer-permit.html">
   <meta name="robots" content="index,follow">
-  <meta property="og:title" content="古物商許可申請代行｜ネット販売・中古品販売｜くぼうち行政書士事務所">
-  <meta property="og:description" content="古物商許可の申請書類作成、必要書類の整理、警察署への申請準備をサポート。ネット販売・中古品販売・リサイクルショップに対応します。">
+  <meta property="og:title" content="古物商許可申請代行｜メルカリ・ネット販売・自宅営業所｜くぼうち行政書士事務所">
+  <meta property="og:description" content="古物商許可申請の営業形態、営業所、URL届出、管理者、必要書類を相談前に整理します。メルカリ・EC・リサイクルショップに対応します。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kubouchi-office.com/antique-dealer-permit.html">
   <meta property="og:site_name" content="くぼうち行政書士事務所">
@@ -137,6 +170,55 @@
       </div>
     </section>
 
+    <section id="diagnosis" class="py-14 md:py-20 bg-orange-50 border-b border-orange-100">
+      <div class="container mx-auto px-6 max-w-5xl">
+        <div class="text-center mb-8">
+          <p class="text-accent-orange font-bold mb-3">60 SECOND CHECK</p>
+          <h2 class="text-2xl md:text-3xl font-black text-main-navy">古物商許可申請の簡易チェック</h2>
+          <p class="mt-3 text-gray-700">営業形態と営業所を選ぶと、相談前に確認する項目を整理します。</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+            <label for="diagnosisChannel" class="block text-sm font-bold text-main-navy mb-2">販売方法</label>
+            <select id="diagnosisChannel" class="w-full border border-gray-300 rounded-xl px-4 py-3">
+              <option value="">選択してください</option>
+              <option value="店舗販売">店舗・実店舗販売</option>
+              <option value="ネット販売">メルカリ・ヤフオク・EC</option>
+              <option value="店舗とネット販売">店舗販売＋ネット販売</option>
+              <option value="買取・委託販売">買取・委託販売</option>
+              <option value="未定">未定</option>
+            </select>
+          </div>
+          <div>
+            <label for="diagnosisCategory" class="block text-sm font-bold text-main-navy mb-2">主な古物区分</label>
+            <select id="diagnosisCategory" class="w-full border border-gray-300 rounded-xl px-4 py-3">
+              <option value="">選択してください</option>
+              <option value="古美術品">美術品・骨とう品・古銭・考古資料等</option>
+              <option value="衣類">衣類・繊維製品・皮革製品等</option>
+              <option value="時計・貴金属">時計・宝飾品等</option>
+              <option value="中古自動車">自動二輪車・自動車・古部品等</option>
+              <option value="家電・機械">電子機器・機械類・工具等</option>
+              <option value="書籍・その他">本・書画・映像機器・金券・その他</option>
+              <option value="複数区分">複数区分</option>
+              <option value="未定">未定</option>
+            </select>
+          </div>
+          <div>
+            <label for="diagnosisOffice" class="block text-sm font-bold text-main-navy mb-2">営業所</label>
+            <select id="diagnosisOffice" class="w-full border border-gray-300 rounded-xl px-4 py-3">
+              <option value="">選択してください</option>
+              <option value="店舗を借りる予定">店舗を借りる予定</option>
+              <option value="自宅を営業所にする">自宅を営業所にする</option>
+              <option value="賃貸マンション・事務所">賃貸マンション・事務所</option>
+              <option value="営業所未定">営業所が未定</option>
+            </select>
+          </div>
+        </div>
+        <button type="button" id="diagnosisButton" class="mt-6 w-full md:w-auto md:min-w-72 accent-orange text-white font-black py-3 px-8 rounded-full">簡易結果を確認する</button>
+        <div id="diagnosisResult" class="hidden mt-6 rounded-2xl border border-orange-200 bg-white p-6" aria-live="polite"></div>
+      </div>
+    </section>
+
     <section class="py-14 md:py-20 bg-white">
       <div class="container mx-auto px-6 max-w-6xl">
         <div class="text-center mb-10">
@@ -242,6 +324,12 @@
             <ul class="text-sm text-gray-700 space-y-2 list-disc ml-5"><li>申請者・役員情報</li><li>管理者予定者</li><li>使用するURL</li><li>申請希望時期</li></ul>
           </article>
         </div>
+        <div class="mt-6 bg-white border border-gray-200 rounded-xl p-6">
+          <h3 class="font-bold text-main-navy mb-3">古物商許可の主な古物区分</h3>
+          <p class="text-sm text-gray-700 leading-relaxed">古美術品・古銭・書籍・衣類・織物・金券・自動車・自動二輪車・本体・古紙・古銅・古本・雑貨等の区分を扱う品目と取引形態に合わせて確認します。申請時には主たる区分と取り扱う区分を申請書に記載します。</p>
+          <a href="https://www.keishicho.metro.tokyo.lg.jp/tetsuzuki/kobutsu/tetsuzuki/kyoka.html" target="_blank" rel="noopener" class="inline-block mt-4 text-accent-orange font-bold underline underline-offset-4">警視庁「古物商許可申請」公式案内を見る</a>
+          <p class="mt-2 text-xs text-gray-500">確認日：2026年12月1日。窓口、様式、手数料、必要資料は最新の公式案内で確認してください。</p>
+        </div>
       </div>
     </section>
 
@@ -272,6 +360,8 @@
           <details class="border border-gray-200 rounded-xl p-5"><summary class="font-bold text-main-navy cursor-pointer">自宅を営業所にできますか？</summary><p class="mt-3 text-sm text-gray-700 leading-relaxed">ネット販売等でも主たる営業所の届出が必要になるため、自宅を営業所とできるかは賃貸契約、マンション規約、使用承諾資料等を確認して判断します。</p></details>
           <details class="border border-gray-200 rounded-xl p-5"><summary class="font-bold text-main-navy cursor-pointer">費用はどのくらいかかりますか？</summary><p class="mt-3 text-sm text-gray-700 leading-relaxed">行政書士報酬は30,000円〜です。申請手数料や各種証明書の取得費用、営業所図面等の実費は別途発生する場合があります。着手前に見積を提示します。</p></details>
           <details class="border border-gray-200 rounded-xl p-5"><summary class="font-bold text-main-navy cursor-pointer">申請にどれくらい時間がかかりますか？</summary><p class="mt-3 text-sm text-gray-700 leading-relaxed">書類の準備状況、管轄警察署の審査、補正の有無等により異なります。相談時点で期限や開業予定日を伺い、作業工程を確認します。</p></details>
+          <details class="border border-gray-200 rounded-xl p-5"><summary class="font-bold text-main-navy cursor-pointer">営業所ごとに管理者は必要ですか？</summary><p class="mt-3 text-sm text-gray-700 leading-relaxed">古物営業法では営業所ごとに管理者を選任する必要があります。管理者の氏名、勤務可否、略歴、住民票、本籍地の身分証明書等を確認して申請資料を準備します。</p></details>
+          <details class="border border-gray-200 rounded-xl p-5"><summary class="font-bold text-main-navy cursor-pointer">申請先はどこですか？</summary><p class="mt-3 text-sm text-gray-700 leading-relaxed">主たる営業所の所在地を管轄する都道府県公安委員会へ申請します。東京都では主たる営業所の所在地を管轄する警察署で窓口手続きを確認します。最新の様式・納付方法は<a href="https://www.keishicho.metro.tokyo.lg.jp/tetsuzuki/kobutsu/tetsuzuki/kyoka.html" target="_blank" rel="noopener" class="text-accent-orange font-bold underline">警視庁の公式案内</a>で確認してください。</p></details>
         </div>
         <div class="mt-6 text-center">
           <a href="contents/antique-dealer-permit.html" class="text-accent-orange font-bold underline underline-offset-4">古物商許可の業態・要件・手続を詳しく読む</a>
@@ -321,6 +411,32 @@
               <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <div><label class="block text-sm font-bold text-main-navy mb-2" for="email">メールアドレス</label><input id="email" type="email" name="email" class="w-full border border-gray-300 rounded-xl px-4 py-3" placeholder="example@example.com"></div>
                 <div><label class="block text-sm font-bold text-main-navy mb-2" for="phone">電話番号（任意）</label><input id="phone" type="tel" name="phone" class="w-full border border-gray-300 rounded-xl px-4 py-3" placeholder="090-0000-0000"></div>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div>
+                  <label class="block text-sm font-bold text-main-navy mb-2" for="salesChannel">販売方法</label>
+                  <select id="salesChannel" name="sales_channel" class="w-full border border-gray-300 rounded-xl px-4 py-3">
+                    <option value="">選択してください</option>
+                    <option value="店舗販売">店舗販売</option>
+                    <option value="ネット販売">メルカリ・ヤフオク・EC</option>
+                    <option value="店舗とネット販売">店舗＋ネット販売</option>
+                    <option value="買取・委託販売">買取・委託販売</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-sm font-bold text-main-navy mb-2" for="desiredDeadline">申請希望時期</label>
+                  <select id="desiredDeadline" name="desired_deadline" class="w-full border border-gray-300 rounded-xl px-4 py-3">
+                    <option value="">選択してください</option>
+                    <option value="1か月以内">1か月以内</option>
+                    <option value="2〜3か月以内">2〜3か月以内</option>
+                    <option value="半年以内">半年以内</option>
+                    <option value="未定">未定</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label class="block text-sm font-bold text-main-navy mb-2" for="salesUrl">使用予定のURL（任意）</label>
+                <input id="salesUrl" type="url" name="sales_url" class="w-full border border-gray-300 rounded-xl px-4 py-3" placeholder="https://例：自社EC・出品ページ">
               </div>
               <div><label class="block text-sm font-bold text-main-navy mb-2" for="message">相談内容</label><textarea id="message" name="message" rows="6" class="w-full border border-gray-300 rounded-xl px-4 py-3" placeholder="例：メルカリと自社サイトでブランド品を販売予定です。営業所は自宅で申請できるか確認したいです。"></textarea></div>
               <input type="hidden" name="source" value="antique-dealer-permit.html">
