@@ -89,6 +89,11 @@ Google投稿テンプレート4：FAQ解説
 - ネガティブなレビューも削除せず、事実に基づき丁寧に返信する。
 - Google上のガイドライン、各時点のルール、個人情報保護に従う。
 
+Googleクチコミリンク
+- https://g.page/r/CUDTkf3wLYXXEBM/review
+- QRリンク: https://g.page/r/CUDTkf3wLYXXEBM/review?utm_source=gbp&utm_medium=reviews&utm_campaign=qr
+- QRコードはGoogle管理画面からダウンロードし、名刺・案内板・会計後の案内に使用する。
+
 口コミ返信テンプレート：肯定的
 「ご利用いただきありがとうございます。ご相談内容と必要資料を確認しながら、進め方を丁寧に整理できたことをうれしく思います。今後も制度や手続きに関するご相談に対応できるよう努めます。」
 
