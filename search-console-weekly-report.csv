@@ -1,0 +1,3 @@
+week,start_date,end_date,search_clicks,search_impressions,average_position,indexed_pages,not_indexed_pages,canonical_alternates,redirect_pages,crawled_not_indexed,not_found,not_found_url,actions
+2026-11-30,2026-10-05,2026-11-30,128,,,20,26,13,2,10,1,https://kubouchi-office.com/restaurant-permits.html,サイトマップ再読み込み済み。404対象はリダイレクトスタブへ移行済み。クロール済み未登録と代替AMPページを継続監視。
+2026-12-01,2026-08-29,2026-11-28,128,1590,10.7,20,26,13,2,10,1,https://kubouchi-office.com/restaurant-permits.html,足立区在留資格LPを追加。プライバシーポリシーをnoindex化。足立区・在留資格の表示語句に対する専用ページ・内部リンクを強化。

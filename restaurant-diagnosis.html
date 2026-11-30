@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>飲食店営業許可の簡易診断｜必要な届出を確認｜くぼうち行政書士事務所</title>
+  <meta name="description" content="飲食店営業許可、深夜酒類提供営業届出、消防関連届出の確認事項を営業形態や営業時間から整理する簡易診断です。">
+  <link rel="canonical" href="https://kubouchi-office.com/restaurant-diagnosis.html">
+  <meta name="robots" content="index,follow">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X4G3GND7DN"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-X4G3GND7DN');</script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    body{font-family:'Noto Sans JP',sans-serif;background:#f8fafc;color:#334155}.main-navy{background:#0b2642;color:white}.text-main-navy{color:#0b2642}.accent-orange{background:#f97316;color:white}.text-accent-orange{color:#f97316}
+  </style>
+</head>
+<body data-page-label="restaurant-diagnosis">
+  <header class="main-navy sticky top-0 z-50 py-4">
+    <div class="container mx-auto px-6 flex items-center justify-between">
+      <a href="index.html" class="font-extrabold">くぼうち行政書士事務所</a>
+      <a href="index.html#contact" class="accent-orange py-2 px-4 rounded-full text-sm font-bold">無料相談</a>
+    </div>
+  </header>
+  <main>
+    <section class="bg-white border-b border-gray-200 py-16 md:py-20">
+      <div class="container mx-auto px-6 max-w-4xl text-center">
+        <p class="text-accent-orange font-bold mb-3">QUICK CHECK</p>
+        <h1 class="text-3xl md:text-5xl font-black text-main-navy mb-5">飲食店開業の簡易診断</h1>
+        <p class="text-gray-700 leading-relaxed">営業形態と営業時間を選ぶと、確認すべき許認可・届出を整理します。診断は目安であり、許可結果を保証するものではありません。</p>
+      </div>
+    </section>
+    <section class="py-12 md:py-16">
+      <div class="container mx-auto px-6 max-w-3xl">
+        <form id="restaurantDiagnosis" class="bg-white rounded-3xl border border-gray-200 shadow-md p-6 md:p-8 space-y-6">
+          <div>
+            <label for="businessStyle" class="block font-bold text-main-navy mb-2">営業形態</label>
+            <select id="businessStyle" class="w-full border border-gray-300 rounded-xl px-4 py-3">
+              <option value="">選択してください</option>
+              <option value="一般の飲食店">一般の飲食店・レストラン</option>
+              <option value="居酒屋・バー">居酒屋・バー・酒を提供する店舗</option>
+              <option value="カラオケ・接客">カラオケ・接客・踊り場等のある店舗</option>
+              <option value="テイクアウト">テイクアウト・デリバリー中心</option>
+              <option value="未定">営業形態が未定</option>
+            </select>
+          </div>
+          <div>
+            <label for="alcohol" class="block font-bold text-main-navy mb-2">酒類提供</label>
+            <select id="alcohol" class="w-full border border-gray-300 rounded-xl px-4 py-3">
+              <option value="">選択してください</option>
+              <option value="通常営業時間で酒類提供">通常営業時間で酒類を提供</option>
+              <option value="0時以降も酒類提供">午前0時以降も酒類を提供予定</option>
+              <option value="酒類提供なし">酒類を提供しない</option>
+              <option value="未定">未定</option>
+            </select>
+          </div>
+          <div>
+            <label for="kitchen" class="block font-bold text-main-navy mb-2">調理・設備</label>
+            <select id="kitchen" class="w-full border border-gray-300 rounded-xl px-4 py-3">
+              <option value="">選択してください</option>
+              <option value="火を使う調理">ガス・火を使用する調理</option>
+              <option value="電気調理">電気調理・加熱調理中心</option>
+              <option value="調理なし">調理なし・提供のみ</option>
+              <option value="未定">未定</option>
+            </select>
+          </div>
+          <button type="button" id="diagnosisButton" class="w-full accent-orange text-white font-black py-3 px-6 rounded-full">診断結果を見る</button>
+          <div id="diagnosisResult" class="hidden rounded-2xl border border-orange-200 bg-orange-50 p-6" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="main-navy py-8 text-center text-sm text-gray-400">
+    <div class="container mx-auto px-6"><a href="restaurant.html" class="mx-2 hover:text-white">飲食店開業支援</a><a href="contents/bunkyo-restaurant-opening-checklist.html" class="mx-2 hover:text-white">文京区チェックリスト</a><a href="privacy-policy.html" class="mx-2 hover:text-white">プライバシーポリシー</a></div>
+  </footer>
+  <script>
+    document.getElementById('diagnosisButton').addEventListener('click',function(){
+      var style=document.getElementById('businessStyle').value;
+      var alcohol=document.getElementById('alcohol').value;
+      var kitchen=document.getElementById('kitchen').value;
+      var result=document.getElementById('diagnosisResult');
+      if(!style||!alcohol||!kitchen){result.classList.remove('hidden');result.innerHTML='<p class="font-bold text-main-navy">各項目を選択してください。</p>';return;}
+      var checks=['飲食店営業許可の申請準備'];
+      if(alcohol==='0時以降も酒類提供')checks.push('深夜酒類提供営業届出等の確認');
+      if(style==='カラオケ・接客')checks.push('風俗営業等の規制及び業務の適正化等に関する法律上の区分確認');
+      if(kitchen==='火を使う調理'||kitchen==='電気調理')checks.push('厨房設備・火気設備・消防署関連届出の確認');
+      if(style==='テイクアウト')checks.push('営業形態に応じた届出・衛生管理の確認');
+      var summary=checks.map(function(x){return '<li>'+x+'</li>';}).join('');
+      try { sessionStorage.setItem('diagnosis_summary','飲食店簡易診断: '+style+' / '+alcohol+' / '+kitchen+' / '+checks.join('、')); } catch(error) {}
+      result.classList.remove('hidden');
+      result.innerHTML='<p class="font-bold text-main-navy mb-2">確認候補</p><ul class="list-disc pl-5 text-gray-700 space-y-1">'+summary+'</ul><p class="text-sm text-gray-600 mt-4">物件、床面積、図面、営業内容、営業時間を確認してから必要手続きを確定します。</p><a href="bunkyo-restaurant-opening.html#contact" class="inline-block mt-5 accent-orange text-white font-bold py-2 px-5 rounded-full">この内容で相談する</a>';
+      if(typeof gtag==='function')gtag('event','restaurant_diagnosis_complete',{event_category:'lead',event_label:'restaurant-diagnosis',page_path:location.pathname});
+    });
+  </script>
+  <script src="/contact-tracking.js"></script>
+</body>
+</html>

@@ -2,27 +2,39 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://kubouchi-office.com/about.html</loc>
-    <lastmod>2026-06-29</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://kubouchi-office.com/contents.html</loc>
-    <lastmod>2026-06-29</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://kubouchi-office.com/greeting.html</loc>
-    <lastmod>2026-06-29</lastmod>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://kubouchi-office.com/profile.html</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://kubouchi-office.com/restaurant-diagnosis.html</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://kubouchi-office.com/residence-status-diagnosis.html</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://kubouchi-office.com/adachi-residence-status.html</loc>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://kubouchi-office.com/</loc>
-    <lastmod>2026-06-29</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://kubouchi-office.com/price.html</loc>
     <lastmod>2026-06-29</lastmod>
-  </url>
-  <url>
-    <loc>https://kubouchi-office.com/privacy-policy.html</loc>
-    <lastmod>2026-10-21</lastmod>
   </url>
   <url>
     <loc>https://kubouchi-office.com/services.html</loc>
@@ -39,6 +51,18 @@
   <url>
     <loc>https://kubouchi-office.com/restaurant.html</loc>
     <lastmod>2026-10-21</lastmod>
+  </url>
+  <url>
+    <loc>https://kubouchi-office.com/bunkyo-restaurant-opening.html</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://kubouchi-office.com/contents/bunkyo-restaurant-opening-checklist.html</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://kubouchi-office.com/contents/restaurant-opening-permit.html</loc>
+    <lastmod>2026-06-29</lastmod>
   </url>
   <url>
     <loc>https://kubouchi-office.com/ikebukuro-restaurant-opening.html</loc>

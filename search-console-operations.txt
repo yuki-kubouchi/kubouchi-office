@@ -1,0 +1,29 @@
+Google Search Console の設定手順
+
+1. https://search.google.com/search-console を開く。
+2. プロパティ追加からドメインプロパティ「kubouchi-office.com」を登録する。
+3. DNSレジストラで所有権確認用TXTレコードを設定する。
+4. 所有権確認後、サイドメニュー「サイトマップ」で https://kubouchi-office.com/sitemap.xml を送信する。
+5. 「URL検査」でトップ、補助金相談、主要業務ページを登録し、インデックス登録をリクエストする。
+6. 公開前に、robots.txtとサイトマップ、canonicalが本番ドメインを指していることを確認する。
+7. テストページや一時ページは/tmp-で始まるためクロール対象外に設定済み。公開ページにはnoindexを付けない。
+8. 検索パフォーマンスで、補助金相談、在留資格、薬局、飲食店、古物商を検索キーワード別に確認する。
+9. 「対象外」「カバレッジ」「モバイルユーザビリティ」「修正が必要なページ」「エクスペリエンス」を定期確認する。
+10. 重要な公開ページを更新した場合は、URL検査で再クロールをリクエストする。
+
+確認対象
+- https://kubouchi-office.com/
+- https://kubouchi-office.com/subsidy.html
+- https://kubouchi-office.com/bunkyo-restaurant-opening.html
+- https://kubouchi-office.com/contents/bunkyo-restaurant-opening-checklist.html
+- https://kubouchi-office.com/profile.html
+- https://kubouchi-office.com/about.html
+- https://kubouchi-office.com/foreigner.html
+- https://kubouchi-office.com/pharmacy.html
+- https://kubouchi-office.com/restaurant.html
+- https://kubouchi-office.com/antique-dealer-permit.html
+- https://kubouchi-office.com/inheritance.html
+- https://kubouchi-office.com/business-it.html
+- https://kubouchi-office.com/ikebukuro-restaurant-opening.html
+- https://kubouchi-office.com/shinjuku-restaurant-opening.html
+- https://kubouchi-office.com/shibuya-restaurant-opening.html

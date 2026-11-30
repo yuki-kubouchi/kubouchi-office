@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>在留資格の簡易診断｜更新・変更・認定証明書｜くぼうち行政書士事務所</title>
+  <meta name="description" content="在留資格の更新、変更、在留資格認定証明書、永住等について、申請目的と状況を選び確認事項を整理する簡易診断です。">
+  <link rel="canonical" href="https://kubouchi-office.com/residence-status-diagnosis.html">
+  <meta name="robots" content="index,follow">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X4G3GND7DN"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-X4G3GND7DN');</script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>body{font-family:'Noto Sans JP',sans-serif;background:#f8fafc;color:#334155}.main-navy{background:#0b2642;color:white}.text-main-navy{color:#0b2642}.accent-orange{background:#f97316;color:white}.text-accent-orange{color:#f97316}</style>
+</head>
+<body data-page-label="residence-status-diagnosis">
+  <header class="main-navy sticky top-0 z-50 py-4">
+    <div class="container mx-auto px-6 flex items-center justify-between"><a href="index.html" class="font-extrabold">くぼうち行政書士事務所</a><a href="index.html#contact" class="accent-orange py-2 px-4 rounded-full text-sm font-bold">無料相談</a></div>
+  </header>
+  <main>
+    <section class="bg-white border-b border-gray-200 py-16 md:py-20">
+      <div class="container mx-auto px-6 max-w-4xl text-center"><p class="text-accent-orange font-bold mb-3">VISA CHECK</p><h1 class="text-3xl md:text-5xl font-black text-main-navy mb-5">在留資格の簡易診断</h1><p class="text-gray-700 leading-relaxed">申請目的と現在の状況を選び、確認すべき申請区分や資料を整理します。審査結果や許可を保証する診断ではありません。</p></div>
+    </section>
+    <section class="py-12 md:py-16">
+      <div class="container mx-auto px-6 max-w-3xl">
+        <form id="visaDiagnosis" class="bg-white rounded-3xl border border-gray-200 shadow-md p-6 md:p-8 space-y-6">
+          <div><label for="purpose" class="block font-bold text-main-navy mb-2">申請目的</label><select id="purpose" class="w-full border border-gray-300 rounded-xl px-4 py-3"><option value="">選択してください</option><option value="更新">在留期間を更新する</option><option value="変更">在留資格を変更する</option><option value="認定証明書">在留資格認定証明書を申請する</option><option value="家族滞在">家族滞在・配偶者等を申請する</option><option value="永住">永住許可を確認する</option><option value="外国人雇用">外国人を雇用する・雇用予定</option><option value="未定">目的が未定</option></select></div>
+          <div><label for="period" class="block font-bold text-main-navy mb-2">申請時期</label><select id="period" class="w-full border border-gray-300 rounded-xl px-4 py-3"><option value="">選択してください</option><option value="1か月以内">1か月以内</option><option value="2-3か月以内">2〜3か月以内</option><option value="半年以内">半年以内</option><option value="未定">未定</option></select></div>
+          <div><label for="situation" class="block font-bold text-main-navy mb-2">現在の状況</label><select id="situation" class="w-full border border-gray-300 rounded-xl px-4 py-3"><option value="">選択してください</option><option value="本人">本人から相談</option><option value="雇用企業">雇用する企業から相談</option><option value="家族">家族・配偶者関係から相談</option><option value="就労予定">就労・就職予定を確認中</option><option value="資料収集">必要資料を確認中</option></select></div>
+          <button type="button" id="visaDiagnosisButton" class="w-full accent-orange text-white font-black py-3 px-6 rounded-full">診断結果を見る</button>
+          <div id="visaDiagnosisResult" class="hidden rounded-2xl border border-orange-200 bg-orange-50 p-6" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="main-navy py-8 text-center text-sm text-gray-400"><div class="container mx-auto px-6"><a href="foreigner.html" class="mx-2 hover:text-white">在留資格支援</a><a href="contents/residence-status-types-guide.html" class="mx-2 hover:text-white">在留資格一覧</a><a href="privacy-policy.html" class="mx-2 hover:text-white">プライバシーポリシー</a></div></footer>
+  <script>
+    document.getElementById('visaDiagnosisButton').addEventListener('click',function(){
+      var purpose=document.getElementById('purpose').value,period=document.getElementById('period').value,situation=document.getElementById('situation').value,result=document.getElementById('visaDiagnosisResult');
+      if(!purpose||!period||!situation){result.classList.remove('hidden');result.innerHTML='<p class="font-bold text-main-navy">各項目を選択してください。</p>';return;}
+      var checks=[];
+      if(purpose==='更新')checks=['在留期間の満了日','現在の在留資格','就労・活動実態','住所等の記載資料'];
+      else if(purpose==='変更')checks=['現在の在留資格','変更後の資格要件','就労・就学・活動内容','雇用契約・在籍資料'];
+      else if(purpose==='認定証明書')checks=['入国目的','予定する在留資格','入国者本人の資料','招へい者・雇用企業の資料'];
+      else if(purpose==='家族滞在')checks=['本人との続柄','婚姻・家族関係資料','在留資格と在留期間','就労予定資料'];
+      else if(purpose==='永住')checks=['在留期間・経歴','納税・社会保険','素行・家族状況','本人の活動実績'];
+      else if(purpose==='外国人雇用')checks=['業務内容','雇用契約・報酬','応募者の資格区分','企業の在籍・事業内容資料'];
+      else checks=['現在の在留資格','申請目的','在留期間','雇用・就学・家族関係資料'];
+      if(period==='1か月以内')checks.unshift('申請期限の優先確認');
+      var list=checks.map(function(x){return '<li>'+x+'</li>';}).join('');
+      try { sessionStorage.setItem('diagnosis_summary','在留資格簡易診断: '+purpose+' / '+period+' / '+situation+' / '+checks.join('、')); } catch(error) {}
+      result.classList.remove('hidden');
+      result.innerHTML='<p class="font-bold text-main-navy mb-2">確認候補</p><ul class="list-disc pl-5 text-gray-700 space-y-1">'+list+'</ul><p class="text-sm text-gray-600 mt-4">申請区分と許可要件は個別資料と最新の公的案内で確認します。</p><a href="foreigner.html#contact" class="inline-block mt-5 accent-orange text-white font-bold py-2 px-5 rounded-full">この内容で相談する</a>';
+      if(typeof gtag==='function')gtag('event','residence_status_diagnosis_complete',{event_category:'lead',event_label:'residence-status-diagnosis',page_path:location.pathname});
+    });
+  </script>
+  <script src="/contact-tracking.js"></script>
+</body>
+</html>
