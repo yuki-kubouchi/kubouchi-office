@@ -34,7 +34,13 @@
     <div class="container mx-auto px-6 flex items-center justify-between"><a href="index.html" class="font-extrabold">くぼうち行政書士事務所</a><a href="index.html#contact" class="accent-orange py-2 px-4 rounded-full text-sm font-bold">無料相談</a></div>
   </header>
   <main>
-    <section class="py-10 md:py-12 bg-white border-b border-gray-200" aria-labelledby="immigration-service-benefits">
+
+
+
+    <section class="bg-white border-b border-gray-200 py-16 md:py-20">
+      <div class="container mx-auto px-6 max-w-4xl text-center"><p class="text-accent-orange font-bold mb-3">VISA CHECK</p><h1 class="text-3xl md:text-5xl font-black text-main-navy mb-5">在留資格の簡易診断</h1><p class="text-gray-700 leading-relaxed">申請目的と現在の状況を選び、確認すべき申請区分や資料を整理します。審査結果や許可を保証する診断ではありません。</p></div>
+    </section>
+<section class="py-10 md:py-12 bg-white border-b border-gray-200" aria-labelledby="immigration-service-benefits">
       <div class="container mx-auto px-6 max-w-5xl">
         <div class="bg-slate-50 border border-gray-200 rounded-2xl p-6 md:p-8">
           <p class="text-accent-orange font-bold mb-2">申請取次行政書士</p>
@@ -46,15 +52,11 @@
             <div class="flex gap-3"><span class="font-black text-accent-orange">04</span><p><strong class="text-main-navy">不備や補正リスクを事前確認</strong><br>事実関係、書類内容、申請書の記載を確認し、追加資料や照会・補正への準備を一緒に進めます。</p></div>
           </div>
           <p class="text-xs text-gray-500 mt-5">申請取次制度の対象、利用条件、本人の出頭要否は手続きや個別事情によって異なります。許可・交付などの審査結果は出入国在留管理庁が判断します。</p>
-          <a href="foreigner.html#contact" class="inline-block mt-5 accent-orange text-white font-bold py-3 px-6 rounded-full">在留資格について相談する</a>
+          <a href="#contact" class="inline-block mt-5 accent-orange text-white font-bold py-3 px-6 rounded-full">在留資格について相談する</a>
         </div>
       </div>
     </section>
 
-
-    <section class="bg-white border-b border-gray-200 py-16 md:py-20">
-      <div class="container mx-auto px-6 max-w-4xl text-center"><p class="text-accent-orange font-bold mb-3">VISA CHECK</p><h1 class="text-3xl md:text-5xl font-black text-main-navy mb-5">在留資格の簡易診断</h1><p class="text-gray-700 leading-relaxed">申請目的と現在の状況を選び、確認すべき申請区分や資料を整理します。審査結果や許可を保証する診断ではありません。</p></div>
-    </section>
     <section class="py-12 md:py-16">
       <div class="container mx-auto px-6 max-w-3xl">
         <form id="visaDiagnosis" class="bg-white rounded-3xl border border-gray-200 shadow-md p-6 md:p-8 space-y-6">
@@ -84,7 +86,7 @@
       var list=checks.map(function(x){return '<li>'+x+'</li>';}).join('');
       try { sessionStorage.setItem('diagnosis_summary','在留資格簡易診断: '+purpose+' / '+period+' / '+situation+' / '+checks.join('、')); } catch(error) {}
       result.classList.remove('hidden');
-      result.innerHTML='<p class="font-bold text-main-navy mb-2">確認候補</p><ul class="list-disc pl-5 text-gray-700 space-y-1">'+list+'</ul><p class="text-sm text-gray-600 mt-4">申請区分と許可要件は個別資料と最新の公的案内で確認します。</p><a href="foreigner.html#contact" class="inline-block mt-5 accent-orange text-white font-bold py-2 px-5 rounded-full">この内容で相談する</a>';
+      result.innerHTML='<p class="font-bold text-main-navy mb-2">確認候補</p><ul class="list-disc pl-5 text-gray-700 space-y-1">'+list+'</ul><p class="text-sm text-gray-600 mt-4">申請区分と許可要件は個別資料と最新の公的案内で確認します。</p><a href="#contact" class="inline-block mt-5 accent-orange text-white font-bold py-2 px-5 rounded-full">この内容で相談する</a>';
       if(typeof gtag==='function')gtag('event','residence_status_diagnosis_complete',{event_category:'lead',event_label:'residence-status-diagnosis',page_path:location.pathname});
     });
   </script>
